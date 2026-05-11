@@ -4,7 +4,7 @@
  * Licensed under the Apache License version 2.0, available at http://www.apache.org/licenses/LICENSE-2.0
  */
 package org.mapstruct.ap.internal.processor.creation;
-
+import java.util.LinkedHashSet;
 import static org.mapstruct.ap.internal.util.Collections.first;
 import static org.mapstruct.ap.internal.util.Collections.firstKey;
 import static org.mapstruct.ap.internal.util.Collections.firstValue;
@@ -97,12 +97,12 @@ public class MappingResolverImpl implements MappingResolver {
      * Private methods which are not present in the original mapper interface and are added to map certain property
      * types.
      */
-    private final Set<SupportingMappingMethod> usedSupportedMappings = new HashSet<>();
+    private final Set<SupportingMappingMethod> usedSupportedMappings = new LinkedHashSet<>();
 
     /**
      * Private fields which are added to map certain property types.
      */
-    private final Set<Field> usedSupportedFields = new HashSet<>();
+    private final Set<Field> usedSupportedFields = new LinkedHashSet<>();
 
     public MappingResolverImpl(FormattingMessager messager, ElementUtils elementUtils, TypeUtils typeUtils,
                                TypeFactory typeFactory, List<Method> sourceModel,
@@ -199,7 +199,7 @@ public class MappingResolverImpl implements MappingResolver {
             this.formattingParameters =
                 formattingParameters == null ? FormattingParameters.EMPTY : formattingParameters;
             this.sourceRHS = sourceRHS;
-            this.supportingMethodCandidates = new HashSet<>();
+            this.supportingMethodCandidates = new LinkedHashSet<>();
             this.selectionCriteria = criteria;
             this.positionHint = positionHint;
             this.forger = forger;
@@ -446,7 +446,7 @@ public class MappingResolverImpl implements MappingResolver {
             );
 
             // add helper methods required in conversion
-            Set<Field> allUsedFields = new HashSet<>( mapperReferences );
+            Set<Field> allUsedFields = new LinkedHashSet<>( mapperReferences );
             SupportingField.addAllFieldsIn( supportingMethodCandidates, allUsedFields );
 
             for ( FieldReference helperField : conversionProvider.getRequiredHelperFields( ctx )) {
@@ -546,7 +546,7 @@ public class MappingResolverImpl implements MappingResolver {
 
         private Assignment toBuildInRef(SelectedMethod<BuiltInMethod> selectedMethod) {
             BuiltInMethod method = selectedMethod.getMethod();
-            Set<Field> allUsedFields = new HashSet<>( mapperReferences );
+            Set<Field> allUsedFields = new LinkedHashSet<>( mapperReferences );
             SupportingField.addAllFieldsIn( supportingMethodCandidates, allUsedFields );
             SupportingMappingMethod supportingMappingMethod = new SupportingMappingMethod( method, allUsedFields );
             supportingMethodCandidates.add( supportingMappingMethod );
@@ -811,7 +811,7 @@ public class MappingResolverImpl implements MappingResolver {
 
         private MethodMethod<T1, T2> getBestMatch(Type sourceType, Type targetType, BestMatchType matchType) {
 
-            Set<T2> yCandidates = new HashSet<>();
+            Set<T2> yCandidates = new LinkedHashSet<>();
             Map<SelectedMethod<T1>, List<SelectedMethod<T2>>> xCandidates = new LinkedHashMap<>();
             Map<SelectedMethod<T1>, Type> typesInTheMiddle = new LinkedHashMap<>();
 

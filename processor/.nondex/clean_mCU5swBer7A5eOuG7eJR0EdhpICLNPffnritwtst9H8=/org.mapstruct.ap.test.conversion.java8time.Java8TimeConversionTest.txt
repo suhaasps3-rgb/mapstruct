@@ -1,0 +1,4 @@
+-------------------------------------------------------------------------------
+Test set: org.mapstruct.ap.test.conversion.java8time.Java8TimeConversionTest
+-------------------------------------------------------------------------------
+Tests run: 2, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 7.822 s -- in org.mapstruct.ap.test.conversion.java8time.Java8TimeConversionTest

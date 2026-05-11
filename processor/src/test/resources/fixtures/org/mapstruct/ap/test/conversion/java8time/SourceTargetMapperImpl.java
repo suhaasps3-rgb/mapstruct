@@ -1,8 +1,3 @@
-/*
- * Copyright MapStruct Authors.
- *
- * Licensed under the Apache License version 2.0, available at http://www.apache.org/licenses/LICENSE-2.0
- */
 package org.mapstruct.ap.test.conversion.java8time;
 
 import java.time.Duration;
@@ -18,19 +13,19 @@ import java.time.format.DateTimeFormatter;
 import java.util.Calendar;
 import java.util.Date;
 import java.util.TimeZone;
-import javax.annotation.Generated;
+import javax.annotation.processing.Generated;
 
 @Generated(
     value = "org.mapstruct.ap.MappingProcessor",
-    date = "2021-05-15T18:24:04+0200",
-    comments = "version: , compiler: javac, environment: Java 1.8.0_275 (AdoptOpenJDK)"
+    date = "2026-05-11T18:18:29+0530",
+    comments = "version: , compiler: javac, environment: Java 11.0.31 (Eclipse Adoptium)"
 )
 public class SourceTargetMapperImpl implements SourceTargetMapper {
 
-    private final DateTimeFormatter dateTimeFormatter_dd_MM_yyyy_HH_mm_12071769242 = DateTimeFormatter.ofPattern( "dd.MM.yyyy HH:mm" );
-    private final DateTimeFormatter dateTimeFormatter_HH_mm_168697690 = DateTimeFormatter.ofPattern( "HH:mm" );
-    private final DateTimeFormatter dateTimeFormatter_dd_MM_yyyy_11900521056 = DateTimeFormatter.ofPattern( "dd.MM.yyyy" );
     private final DateTimeFormatter dateTimeFormatter_dd_MM_yyyy_HH_mm_z_01894582668 = DateTimeFormatter.ofPattern( "dd.MM.yyyy HH:mm z" );
+    private final DateTimeFormatter dateTimeFormatter_dd_MM_yyyy_HH_mm_12071769242 = DateTimeFormatter.ofPattern( "dd.MM.yyyy HH:mm" );
+    private final DateTimeFormatter dateTimeFormatter_dd_MM_yyyy_11900521056 = DateTimeFormatter.ofPattern( "dd.MM.yyyy" );
+    private final DateTimeFormatter dateTimeFormatter_HH_mm_168697690 = DateTimeFormatter.ofPattern( "HH:mm" );
 
     @Override
     public Target sourceToTarget(Source source) {
@@ -656,14 +651,6 @@ public class SourceTargetMapperImpl implements SourceTargetMapper {
         return source;
     }
 
-    private ZonedDateTime calendarToZonedDateTime(Calendar cal) {
-        if ( cal == null ) {
-            return null;
-        }
-
-        return ZonedDateTime.ofInstant( cal.toInstant(), cal.getTimeZone().toZoneId() );
-    }
-
     private Calendar zonedDateTimeToCalendar(ZonedDateTime dateTime) {
         if ( dateTime == null ) {
             return null;
@@ -672,5 +659,13 @@ public class SourceTargetMapperImpl implements SourceTargetMapper {
         Calendar instance = Calendar.getInstance( TimeZone.getTimeZone( dateTime.getZone() ) );
         instance.setTimeInMillis( dateTime.toInstant().toEpochMilli() );
         return instance;
+    }
+
+    private ZonedDateTime calendarToZonedDateTime(Calendar cal) {
+        if ( cal == null ) {
+            return null;
+        }
+
+        return ZonedDateTime.ofInstant( cal.toInstant(), cal.getTimeZone().toZoneId() );
     }
 }

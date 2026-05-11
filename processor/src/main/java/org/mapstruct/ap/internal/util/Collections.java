@@ -4,7 +4,7 @@
  * Licensed under the Apache License version 2.0, available at http://www.apache.org/licenses/LICENSE-2.0
  */
 package org.mapstruct.ap.internal.util;
-
+import java.util.LinkedHashSet;
 import java.util.ArrayList;
 import java.util.Collection;
 import java.util.HashSet;
@@ -24,14 +24,14 @@ public class Collections {
 
     @SafeVarargs
     public static <T> Set<T> asSet(T... elements) {
-        Set<T> set = new HashSet<>( elements.length );
+        Set<T> set = new LinkedHashSet<>( elements.length );
         java.util.Collections.addAll( set, elements );
         return set;
     }
 
     @SafeVarargs
     public static <T> Set<T> asSet(Collection<T> collection, T... elements) {
-        Set<T> set = new HashSet<>( collection.size() + elements.length );
+        Set<T> set = new LinkedHashSet<>( collection.size() + elements.length );
         java.util.Collections.addAll( set, elements );
         return set;
     }
